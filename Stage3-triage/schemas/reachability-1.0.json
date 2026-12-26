@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "relationship": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "anyOf": [
+            {
+              "enum": [
+                "required",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "type": "array"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "static_possible",
+            "unresolved",
+            "contradictory"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination",
+        "state",
+        "evidence_refs",
+        "authentication",
+        "configuration"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "firmware_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "binary_sha256": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "external_service",
+              "component",
+              "entry",
+              "harness"
+            ],
+            "type": "string"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "binary_sha256",
+          "target_id",
+          "description"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0"
+    }
+  },
+  "required": [
+    "schema_version",
+    "firmware_sha256",
+    "nodes",
+    "relationships"
+  ],
+  "type": "object"
+}

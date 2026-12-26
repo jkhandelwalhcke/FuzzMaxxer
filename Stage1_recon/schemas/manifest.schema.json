@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["firmware_id", "sha256"],
+  "properties": {
+    "schema_version": { "type": "string", "default": "1.0" },
+    "rva_convention": { "type": ["string", "null"] },
+    "firmware_id": { "type": "string" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "uvf_root": { "type": ["string", "null"] },
+    "nvram_defaults_path": { "type": ["string", "null"] },
+    "diff_targets_path": { "type": ["string", "null"] },
+    "rootfs_setup_ops": {
+      "type": "array",
+      "default": [],
+      "items": { "$ref": "#/$defs/RootfsSetupOp" }
+    },
+    "targets": {
+      "type": "array",
+      "default": [],
+      "items": { "$ref": "#/$defs/TargetConfig" }
+    }
+  },
+  "$defs": {
+    "HexU64": {
+      "type": ["string", "null"],
+      "pattern": "^0[xX][0-9a-fA-F]{1,16}$",
+      "description": "0x-prefixed hexadecimal string (parsed by de_opt_hex_u64)."
+    },
+    "RootfsSetupOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "description": "Boot-time filesystem op mined from firmware init scripts. Supports both the contracts `cp` form and the Stage-1 `copy`/`mount`/`mkdir`/`symlink` form.",
+      "properties": {
+        "op": { "type": "string" },
+        "path": { "type": ["string", "null"] },
+        "src": { "type": ["string", "null"] },
+        "dst": { "type": ["string", "null"] },
+        "target": { "type": ["string", "null"] },
+        "link_path": { "type": ["string", "null"] },
+        "symbolic": { "type": ["boolean", "null"] },
+        "fstype": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] },
+        "options": { "type": ["string", "null"] },
+        "all": { "type": ["boolean", "null"] },
+        "source_script": { "type": ["string", "null"] }
+      }
+    },
+    "SeamConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol"],
+      "description": "A fuzzing seam. start_rva/end_rva may be null when resolving by `symbol` (e.g. dlopen_trampoline mode).",
+      "properties": {
+        "symbol": { "type": "string" },
+        "start_rva": { "$ref": "#/$defs/HexU64" },
+        "end_rva": { "$ref": "#/$defs/HexU64" },
+        "module_path": { "type": ["string", "null"] },
+        "resolves_in": { "type": ["string", "null"] },
+        "reachability_node_id": { "type": ["string", "null"] },
+        "input_ptr_reg": { "type": ["string", "null"] },
+        "input_len_reg": { "type": ["string", "null"] },
+        "input_stack_offset": { "type": ["integer", "null"] },
+        "max_input_len": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "AllocatorHooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence"],
+      "description": "Allocator hook RVAs. `is_usable()` in config.rs requires confidence != \"unresolved\" and both malloc_rva and free_rva present.",
+      "properties": {
+        "confidence": { "type": "string" },
+        "hook_target": { "type": ["string", "null"] },
+        "libc_path": { "type": ["string", "null"] },
+        "module_path": { "type": ["string", "null"] },
+        "malloc_rva": { "$ref": "#/$defs/HexU64" },
+        "calloc_rva": { "$ref": "#/$defs/HexU64" },
+        "realloc_rva": { "$ref": "#/$defs/HexU64" },
+        "free_rva": { "$ref": "#/$defs/HexU64" }
+      }
+    },
+    "NvramHooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional Mode-B NVRAM function hooks. With explicit RVAs the engine hooks them directly (handles statically linked or non-libnvram-named vendor libraries). RVAs rebase against module_path, else resolves_in (\"target_library\"/\"binary_path\"), else the main binary.",
+      "properties": {
+        "module_path": { "type": ["string", "null"] },
+        "resolves_in": { "type": ["string", "null"] },
+        "nvram_get_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_safe_get_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_default_get_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_get_int_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_set_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_match_rva": { "$ref": "#/$defs/HexU64" },
+        "nvram_unset_rva": { "$ref": "#/$defs/HexU64" }
+      }
+    },
+    "CgiConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "CGI fuzzing config: which envp keys are fuzzable and whether stdin (POST body) is fuzzable.",
+      "properties": {
+        "entry_argv0": { "type": ["string", "null"] },
+        "fuzzable_envp_keys": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string" }
+        },
+        "max_envp_value_len": { "type": ["integer", "null"], "minimum": 0 },
+        "stdin_fuzzable": { "type": "boolean", "default": false },
+        "max_stdin_len": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "TargetConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "binary_path", "arch", "endianness"],
+      "properties": {
+        "id": { "type": "string" },
+        "binary_path": { "type": "string" },
+        "binary_sha256": { "type": ["string", "null"] },
+        "argv": { "type": "array", "default": [], "items": { "type": "string" } },
+        "argv0_aliases": { "type": "array", "default": [], "items": { "type": "string" } },
+        "target_library": { "type": ["string", "null"] },
+        "arch": {
+          "type": "string",
+          "description": "Guest ISA. Known values: arm, armeb, mips, mipsel, i386, x86_64, amd64, ppc, powerpc."
+        },
+        "endianness": { "type": "string", "enum": ["little", "big"] },
+        "bits": { "type": ["integer", "null"], "minimum": 0, "maximum": 255 },
+        "abi": { "type": ["string", "null"] },
+        "qemu_cpu": { "type": ["string", "null"], "not": { "const": "host" } },
+        "is_pie": { "type": "boolean", "default": false },
+        "static_base": { "$ref": "#/$defs/HexU64" },
+        "is_static": { "type": "boolean", "default": false },
+        "libc_flavor": { "type": ["string", "null"] },
+        "pt_interp": { "type": ["string", "null"] },
+        "resolved_ld_paths": { "type": "array", "default": [], "items": { "type": "string" } },
+        "is_multithreaded": { "type": "boolean", "default": false },
+        "surfaces": { "type": "array", "default": [], "items": { "type": "string" } },
+        "harness_mode": {
+          "type": ["string", "null"],
+          "description": "Must align with library_mode.rs. Known values: daemon_boundary_snapshot, library_callsite_snapshot, library_dlopen_trampoline, cgi."
+        },
+        "snapshot_trigger": { "type": ["string", "null"] },
+        "candidate_seams": {
+          "type": "array",
+          "default": [],
+          "items": { "$ref": "#/$defs/SeamConfig" }
+        },
+        "allocator_hooks": {
+          "oneOf": [{ "$ref": "#/$defs/AllocatorHooks" }, { "type": "null" }]
+        },
+        "nvram_hooks": {
+          "oneOf": [{ "$ref": "#/$defs/NvramHooks" }, { "type": "null" }]
+        },
+        "cgi_config": {
+          "oneOf": [{ "$ref": "#/$defs/CgiConfig" }, { "type": "null" }]
+        },
+        "dict_path": { "type": ["string", "null"] },
+        "seeds_dir": { "type": ["string", "null"] },
+        "diff_priority_rvas": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string", "pattern": "^0[xX][0-9a-fA-F]{1,16}$" }
+        },
+        "priority_score": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

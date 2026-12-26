@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "campaign_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "findings": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "infrastructure": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ingestion": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "intelligence": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "origins": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "reviewer_confirmed_vulnerabilities": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "target_metrics": {
+      "const": "report/target_metrics.json"
+    }
+  },
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "findings",
+    "ingestion",
+    "infrastructure",
+    "origins",
+    "reviewer_confirmed_vulnerabilities",
+    "intelligence"
+  ],
+  "type": "object"
+}

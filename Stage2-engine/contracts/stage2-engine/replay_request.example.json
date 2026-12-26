@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "replay_request_id": "replay_0001",
+  "raw_id": "raw_0001",
+  "mode": "single-shot",
+  "manifest": "tests/synthetic_manifest.json",
+  "target_id": "synthetic_arm",
+  "payload_file": "input.bin",
+  "timeout_ms": 5000,
+  "expected": {
+    "oracle": "heap_double_free",
+    "execution_outcome": "crashed"
+  }
+}

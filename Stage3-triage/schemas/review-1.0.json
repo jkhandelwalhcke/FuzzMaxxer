@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "cve_correlation": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "pattern": "^CVE-\\d{4}-\\d{4,}$",
+            "type": "string"
+          },
+          "independent_basis": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "independent_basis"
+        ],
+        "type": "object"
+      },
+      "diagnostic_basis": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "event_id": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+        "type": "string"
+      },
+      "input_sha256": {
+        "minLength": 1,
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "reviewer": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "security_basis": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "security_status": {
+        "enum": [
+          "unverified",
+          "potential_vulnerability",
+          "confirmed_vulnerability"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "event_id",
+      "input_sha256",
+      "reviewer",
+      "diagnostic_basis",
+      "security_status",
+      "security_basis"
+    ],
+    "type": "object"
+  },
+  "type": "array"
+}

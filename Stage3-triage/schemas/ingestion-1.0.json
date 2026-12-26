@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "bundle": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "duplicate_input": {
+        "type": "boolean"
+      },
+      "event_id": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+        "type": "string"
+      },
+      "raw_sha256": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "reason": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "accepted",
+          "duplicate",
+          "rejected"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "bundle",
+      "status",
+      "raw_sha256"
+    ],
+    "type": "object"
+  },
+  "type": "array"
+}

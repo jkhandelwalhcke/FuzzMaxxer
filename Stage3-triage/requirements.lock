@@ -1,0 +1,2 @@
+# Runtime uses only the Python 3.11+ standard library and SQLite.
+# Legacy CVSS 4 files are pinned by datasets/vendor.sha256.

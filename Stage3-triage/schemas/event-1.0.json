@@ -1,0 +1,2622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "campaign": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "environment": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "emulator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "harness": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "limits": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "harness",
+        "version",
+        "emulator",
+        "config",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "event_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "access_type": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "read",
+                  "write",
+                  "execute",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "read",
+                    "write",
+                    "execute",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "authentication": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "authorized_path_validation": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "calls": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "configuration": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "coverage": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "cvss_base": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "value": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "basis"
+                  ],
+                  "type": "object"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "basis"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "entry": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "fault_address": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "guest_cpu_ms": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "guest_memory_bytes": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "guest_peak_bytes": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "host_cpu_ms": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "host_memory_bytes": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "host_peak_bytes": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "input_influence": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "instructions": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "libraries": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "mappings": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "end": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "file_offset": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "module_sha256": {
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "start": {
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end",
+                    "file_offset",
+                    "module_sha256"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "file_offset": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "module_sha256": {
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end",
+                      "file_offset",
+                      "module_sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "oracle": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "assertion",
+                  "divide_by_zero",
+                  "arithmetic",
+                  "invalid_access",
+                  "use_after_free",
+                  "non_progress",
+                  "resource_limit",
+                  "timeout"
+                ],
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "assertion",
+                    "divide_by_zero",
+                    "arithmetic",
+                    "invalid_access",
+                    "use_after_free",
+                    "non_progress",
+                    "resource_limit",
+                    "timeout"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "pc": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "product": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "progress": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "registers": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "runtime_edge": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "service": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "site": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "stack": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "static_edge": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "stderr": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "minLength": 1,
+                      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256",
+                    "size"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "stdout": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "minLength": 1,
+                    "pattern": "^[0-9a-f]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "minLength": 1,
+                      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256",
+                    "size"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "unwinding": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "reliable",
+                  "partial",
+                  "heuristic"
+                ],
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "reliable",
+                    "partial",
+                    "heuristic"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "vendor": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "version": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "input_provenance": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "synthetic",
+        "recorded"
+      ],
+      "type": "string"
+    },
+    "outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guest_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "host_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "normal",
+            "abnormal",
+            "infra",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "signal": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeout": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "producer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ],
+      "type": "string"
+    },
+    "target": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "binary": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "firmware": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "binary",
+        "firmware",
+        "component",
+        "arch"
+      ],
+      "type": "object"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "campaign",
+    "environment",
+    "event_id",
+    "execution_id",
+    "input",
+    "input_provenance",
+    "origin",
+    "outcome",
+    "producer",
+    "schema_version",
+    "target",
+    "timestamp"
+  ],
+  "type": "object"
+}

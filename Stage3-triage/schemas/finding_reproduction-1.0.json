@@ -1,0 +1,715 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_response_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request": {
+          "$ref": "#/$defs/replayRequest"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/replayResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "state",
+        "response",
+        "raw_response_sha256"
+      ],
+      "type": "object"
+    },
+    "environment": {
+      "additionalProperties": false,
+      "properties": {
+        "aslr": {
+          "anyOf": [
+            {
+              "enum": [
+                "enabled",
+                "disabled"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cpu": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emulator": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "harness_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "harness_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initial_state_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limits": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_events": {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "instruction_limit": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "memory_bytes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timeout_ms": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "timeout_ms",
+            "memory_bytes",
+            "instruction_limit",
+            "diagnostic_events"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "environment_id",
+        "harness_id",
+        "harness_sha256",
+        "emulator",
+        "cpu",
+        "initial_state_sha256",
+        "aslr",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "rawFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "binary_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "campaign_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "diagnostic_trace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "event_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "execution_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "firmware_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "minLength": 1,
+              "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+              "type": "string"
+            },
+            "sha256": {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size": {
+              "maximum": 16777216,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "size"
+          ],
+          "type": "object"
+        },
+        "oracle": {
+          "anyOf": [
+            {
+              "enum": [
+                "shadow_call_stack_mismatch",
+                "allocator_shadow_table",
+                "cpu_loop_amplification",
+                "memory_exhaustion",
+                "information_disclosure",
+                "guest_signal",
+                "worksheet_check"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oracle_evidence": {
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "recorded",
+            "synthetic"
+          ],
+          "type": "string"
+        },
+        "outcome": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration_ms": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fault_origin": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "guest",
+                    "emulator",
+                    "harness",
+                    "host"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guest_signal": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind": {
+              "enum": [
+                "normal",
+                "abnormal",
+                "failed",
+                "unknown"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "fault_origin",
+            "guest_signal",
+            "duration_ms",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "producer": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "resources": {
+          "additionalProperties": false,
+          "properties": {
+            "guest_instructions": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guest_peak_bytes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "host_peak_bytes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "progress_delta": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "guest_peak_bytes",
+            "host_peak_bytes",
+            "guest_instructions",
+            "progress_delta"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "target_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "event_id",
+        "execution_id",
+        "campaign_id",
+        "target_id",
+        "origin",
+        "producer",
+        "firmware_sha256",
+        "binary_sha256",
+        "environment",
+        "input",
+        "oracle",
+        "outcome",
+        "resources",
+        "oracle_evidence",
+        "diagnostic_trace"
+      ],
+      "type": "object"
+    },
+    "replayRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "binary_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "campaign_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "clean_state_required": {
+          "const": true
+        },
+        "diagnostic_level": {
+          "enum": [
+            "basic",
+            "causal_summary"
+          ],
+          "type": "string"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "event_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "firmware_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "input_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "input_size": {
+          "maximum": 16777216,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin": {
+          "enum": [
+            "recorded",
+            "synthetic"
+          ],
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "preliminary",
+            "reduction",
+            "final",
+            "diagnostic"
+          ],
+          "type": "string"
+        },
+        "request_id": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "target_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "event_id",
+        "campaign_id",
+        "input_sha256",
+        "input_size",
+        "target_id",
+        "firmware_sha256",
+        "binary_sha256",
+        "origin",
+        "environment",
+        "clean_state_required",
+        "diagnostic_level",
+        "attempt",
+        "phase"
+      ],
+      "type": "object"
+    },
+    "replayResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "clean_state_observed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rawFinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_id": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unsupported",
+            "error"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "status",
+        "clean_state_observed",
+        "reason",
+        "observation"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "additionalProperties": false,
+    "properties": {
+      "attempts": {
+        "items": {
+          "$ref": "#/$defs/attempt"
+        },
+        "maxItems": 3,
+        "type": "array"
+      },
+      "comparable": {
+        "maximum": 3,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "evidence_origin": {
+        "enum": [
+          "synthetic",
+          "recorded"
+        ],
+        "type": "string"
+      },
+      "matches": {
+        "maximum": 3,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "preliminary": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/attempt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "reduction": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "budget": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "complete": {
+                "type": "boolean"
+              },
+              "sha256": {
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 16777216,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "trials": {
+                "items": {
+                  "$ref": "#/$defs/attempt"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "budget",
+              "complete",
+              "size",
+              "sha256",
+              "trials"
+            ],
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "enum": [
+          "stable",
+          "intermittent",
+          "unreproduced",
+          "inconclusive",
+          "not_applicable"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "preliminary",
+      "matches",
+      "comparable",
+      "attempts",
+      "reduction",
+      "evidence_origin"
+    ],
+    "type": "object"
+  },
+  "type": "object"
+}

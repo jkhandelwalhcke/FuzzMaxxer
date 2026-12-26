@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "address_convention": "runtime_absolute_va",
+  "raw_id": "raw_0001",
+  "timestamp_sec": 3.0,
+  "cpu_seconds_elapsed": 0.132234348,
+  "target_id": "synthetic_arm",
+  "harness_mode": "daemon_boundary_snapshot",
+  "qemu_cpu": "cortex-a9",
+  "execution_outcome": "crashed",
+  "diagnostic_trace_ref": null,
+  "exec_context": {
+    "argv": ["tests/synthetic_target_arm"],
+    "env": {},
+    "trampoline_path": null
+  },
+  "seam": null,
+  "inputs": {
+    "payload_file": "input.bin",
+    "payload_sha256": "3ea227925992e0b7866eae601fae94f3844867cb2592a35116111072c1376efa",
+    "payload_len": 11,
+    "input_buf_addr": null,
+    "cgi_env": {}
+  },
+  "oracle": {
+    "type": "heap_double_free",
+    "fault_pc": "0x107c8",
+    "fault_module": "tests/synthetic_target_arm",
+    "fault_module_offset": "0x7c8",
+    "fault_addr": "0x89e28",
+    "access_type": "write",
+    "access_size": null,
+    "fault_write_value": null,
+    "write_value_tainted": false,
+    "slice_anchor": {
+      "target_reg": null,
+      "ret_slot_addr": null,
+      "expected_ret_addr": null,
+      "actual_ret_addr": null,
+      "chunk_base": null,
+      "chunk_size": null,
+      "alloc_pc": null,
+      "free_pc": null,
+      "loop_header_pc": null,
+      "loop_backedge_pc": null,
+      "alloc_call_pc": null,
+      "alloc_size_reg": null,
+      "alloc_size_requested": null,
+      "leak_buf_addr": null,
+      "leak_offset": null,
+      "leak_len": null,
+      "leak_source_state": null
+    },
+    "metrics": {
+      "insn_count": 455,
+      "dos_amplification_ratio": null,
+      "oom_delta_bytes": null
+    }
+  },
+  "runtime_context": {
+    "mapped_modules": [
+      { "path": "tests/synthetic_target_arm", "base_addr": "0x10000", "end_addr": "0x82000" }
+    ],
+    "call_stack_pcs": [],
+    "registers": { "pc": "0x1dc80", "sp": "0x407ff550", "ra": "0x107cc" },
+    "hit_diff_rvas": []
+  }
+}

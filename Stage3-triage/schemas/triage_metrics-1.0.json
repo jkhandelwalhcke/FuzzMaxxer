@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "diagnostic_events": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "diagnostic_requests": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "duplicate_events": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "duplicate_inputs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "findings": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "group_status_counts": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "grouping_method": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "infrastructure": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "inputs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "pair_budget_exhausted": {
+      "type": "boolean"
+    },
+    "pair_comparisons": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "rejected": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "replay_requests": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "reproduction_status_counts": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0"
+    }
+  },
+  "required": [
+    "schema_version",
+    "inputs",
+    "accepted",
+    "rejected",
+    "duplicate_events",
+    "duplicate_inputs",
+    "infrastructure",
+    "findings",
+    "grouping_method",
+    "replay_requests",
+    "diagnostic_requests",
+    "diagnostic_events",
+    "pair_comparisons",
+    "pair_budget_exhausted",
+    "reproduction_status_counts",
+    "group_status_counts"
+  ],
+  "type": "object"
+}

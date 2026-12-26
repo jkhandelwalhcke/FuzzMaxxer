@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "firmware_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "product": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "targets": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "allocator_hooks": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "arch": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "binary_path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "binary_sha256": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bits": {
+            "enum": [
+              32,
+              64
+            ],
+            "minimum": 0,
+            "type": "integer"
+          },
+          "candidate_seams": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "dict_path": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff_priority_blocks": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "endianness": {
+            "enum": [
+              "big",
+              "little"
+            ],
+            "type": "string"
+          },
+          "harness_mode": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+            "type": "string"
+          },
+          "linkage": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "product": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seeds_dir": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_library": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vendor": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "binary_path",
+          "arch",
+          "endianness",
+          "bits",
+          "harness_mode"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "uvf_root": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "vendor": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "firmware_id",
+    "sha256",
+    "uvf_root",
+    "targets"
+  ],
+  "type": "object"
+}

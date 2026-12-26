@@ -1,0 +1,6 @@
+[project]
+name = "firmfuzz-triage"
+version = "1.0.0"
+description = "Offline defensive diagnostic evidence triage"
+requires-python = ">=3.11"
+dependencies = []

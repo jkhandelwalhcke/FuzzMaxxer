@@ -1,0 +1,281 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "relationship": {
+      "additionalProperties": false,
+      "properties": {
+        "authentication": {
+          "anyOf": [
+            {
+              "enum": [
+                "required",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "type": "array"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "static_possible",
+            "unresolved",
+            "contradictory"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination",
+        "state",
+        "evidence_refs",
+        "authentication",
+        "configuration"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {
+    "additionalProperties": false,
+    "properties": {
+      "authentication": {
+        "anyOf": [
+          {
+            "enum": [
+              "required",
+              "none"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "call_chain": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "configuration": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "dynamic_trace_verified": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "limitations": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "network_ingress": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "runtime_relationships": {
+        "items": {
+          "$ref": "#/$defs/relationship"
+        },
+        "type": "array"
+      },
+      "runtime_route": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "authentication": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "required",
+                      "none"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "configuration": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "input_influence": {
+                "type": "boolean"
+              },
+              "node_ids": {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                  "type": "string"
+                },
+                "minItems": 2,
+                "type": "array"
+              },
+              "service": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_ids",
+              "service",
+              "input_influence",
+              "authentication",
+              "configuration"
+            ],
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "static_possible_path": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "static_relationships": {
+        "items": {
+          "$ref": "#/$defs/relationship"
+        },
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "unknown",
+          "static_possible",
+          "harness_only",
+          "runtime_observed",
+          "service_level_supported",
+          "synthetic_service_path",
+          "contradictory"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "network_ingress",
+      "call_chain",
+      "dynamic_trace_verified",
+      "static_possible_path",
+      "static_relationships",
+      "runtime_relationships",
+      "runtime_route",
+      "authentication",
+      "configuration",
+      "limitations"
+    ],
+    "type": "object"
+  },
+  "type": "object"
+}

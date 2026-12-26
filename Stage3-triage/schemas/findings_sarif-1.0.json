@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "const": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json"
+    },
+    "runs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "review"
+                },
+                "level": {
+                  "const": "note"
+                },
+                "locations": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "physicalLocation": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "artifactLocation": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "uri": {
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "uri"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "artifactLocation"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "physicalLocation"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "message": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "properties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "confidential": {
+                      "const": true
+                    },
+                    "findingId": {
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                      "type": "string"
+                    },
+                    "origin": {
+                      "enum": [
+                        "recorded",
+                        "synthetic"
+                      ],
+                      "type": "string"
+                    },
+                    "securityStatus": {
+                      "enum": [
+                        "unverified",
+                        "reviewer_confirmed_vulnerability"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "findingId",
+                    "origin",
+                    "securityStatus",
+                    "confidential"
+                  ],
+                  "type": "object"
+                },
+                "ruleId": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "kind",
+                "level",
+                "message",
+                "locations",
+                "properties"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "tool": {
+            "additionalProperties": false,
+            "properties": {
+              "driver": {
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "const": "Triage"
+                  },
+                  "rules": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "shortDescription": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "text": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "shortDescription"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "version": {
+                    "const": "1.0"
+                  }
+                },
+                "required": [
+                  "name",
+                  "version",
+                  "rules"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "driver"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "tool",
+          "results"
+        ],
+        "type": "object"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "const": "2.1.0"
+    }
+  },
+  "required": [
+    "$schema",
+    "version",
+    "runs"
+  ],
+  "type": "object"
+}

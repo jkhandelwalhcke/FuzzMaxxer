@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "engine": "firmfuzz",
+  "target": "synthetic_arm",
+  "setup_secs": 3.41,
+  "campaign_secs": 900.0,
+  "total_execs": 9508770,
+  "exec_s": 10565.3,
+  "edges": 130,
+  "peak_rss_mb": 72,
+  "first_finding": {
+    "elapsed_secs": 12.8,
+    "execs": 135238
+  },
+  "oracles": {
+    "stack": 1681,
+    "alloc": 8391,
+    "loop_dos": 0,
+    "oom": 0,
+    "info_leak": 0,
+    "signal": 0
+  }
+}

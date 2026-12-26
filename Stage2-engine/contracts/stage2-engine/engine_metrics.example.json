@@ -1,0 +1,23 @@
+{
+  "ts": 15,
+  "engine": "firmfuzz",
+  "target": "synthetic_arm",
+  "exec_s": 10565.3,
+  "edges": 130,
+  "rss_mb": 60,
+  "peak_rss_mb": 72,
+  "oracles": {
+    "stack": 1681,
+    "alloc": 8391,
+    "loop_dos": 0,
+    "oom": 0,
+    "info_leak": 0,
+    "signal": 0
+  },
+  "bandit": {
+    "dict": 0.239,
+    "havoc": 0.5,
+    "splice": 0.156,
+    "tlv": 0.105
+  }
+}

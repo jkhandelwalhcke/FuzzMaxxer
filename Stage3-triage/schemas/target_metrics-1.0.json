@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "targets": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_observations": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "confirmed_defects": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "findings": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "findings_by_cwe": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "flaky_candidates_total": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "infrastructure": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "origin": {
+            "enum": [
+              "recorded",
+              "synthetic"
+            ],
+            "type": "string"
+          },
+          "raw_triggers_total": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reviewer_confirmed_vulnerabilities": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "target_id": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+            "type": "string"
+          },
+          "unresolved_candidates_total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "target_id",
+          "origin",
+          "accepted_observations",
+          "raw_triggers_total",
+          "infrastructure",
+          "findings",
+          "confirmed_defects",
+          "reviewer_confirmed_vulnerabilities",
+          "unresolved_candidates_total",
+          "flaky_candidates_total",
+          "findings_by_cwe"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "targets"
+  ],
+  "type": "object"
+}

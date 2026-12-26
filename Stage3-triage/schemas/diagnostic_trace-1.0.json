@@ -1,0 +1,742 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*://)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\\\x00-\\x1f]+$",
+          "type": "string"
+        },
+        "sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "location": {
+      "additionalProperties": false,
+      "properties": {
+        "file_offset": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "module_sha256": {
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "module_sha256",
+        "file_offset"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "binary_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "enum": [
+          "locations",
+          "stack",
+          "context",
+          "weakness",
+          "route",
+          "severity",
+          "causal_summary"
+        ],
+        "type": "string"
+      },
+      "maxItems": 7,
+      "type": "array"
+    },
+    "causal_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "truncated",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                    "type": "string"
+                  },
+                  "maxItems": 4096,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "fault_location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/location"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mappings": {
+      "anyOf": [
+        {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "file_offset": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "module_sha256": {
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "start": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "module_sha256",
+              "start",
+              "end",
+              "file_offset"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "producer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "raw_pc": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "route": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": false,
+                "properties": {
+                  "authentication": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "required",
+                          "none"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "configuration": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "input_influence": {
+                    "type": "boolean"
+                  },
+                  "node_ids": {
+                    "items": {
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                      "type": "string"
+                    },
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "service": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "node_ids",
+                  "service",
+                  "input_influence",
+                  "authentication",
+                  "configuration"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "authentication": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "required",
+                            "none"
+                          ],
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "configuration": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "input_influence": {
+                      "type": "boolean"
+                    },
+                    "node_ids": {
+                      "items": {
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+                        "type": "string"
+                      },
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "service": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "node_ids",
+                    "service",
+                    "input_influence",
+                    "authentication",
+                    "configuration"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "value": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "basis"
+                  ],
+                  "type": "object"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "basis"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stack": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/location"
+          },
+          "maxItems": 256,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unwind": {
+      "anyOf": [
+        {
+          "enum": [
+            "reliable",
+            "partial",
+            "heuristic"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "weakness": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "stack_buffer_overflow",
+                  "heap_buffer_overflow",
+                  "oob_read",
+                  "oob_write",
+                  "use_after_free",
+                  "double_free",
+                  "proven_no_exit",
+                  "algorithmic_amplification",
+                  "unbounded_resources",
+                  "uncontrolled_allocation",
+                  "unauthorized_disclosure",
+                  "divide_by_zero"
+                ],
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "properties": {
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "observed",
+                "inferred",
+                "unavailable",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "stack_buffer_overflow",
+                    "heap_buffer_overflow",
+                    "oob_read",
+                    "oob_write",
+                    "use_after_free",
+                    "double_free",
+                    "proven_no_exit",
+                    "algorithmic_amplification",
+                    "unbounded_resources",
+                    "uncontrolled_allocation",
+                    "unauthorized_disclosure",
+                    "divide_by_zero"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source",
+            "quality",
+            "note"
+          ],
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "execution_id",
+    "input_sha256",
+    "binary_sha256",
+    "producer",
+    "completeness",
+    "capabilities",
+    "fault_location",
+    "raw_pc",
+    "mappings",
+    "stack",
+    "unwind",
+    "identity",
+    "coverage",
+    "weakness",
+    "route",
+    "severity",
+    "causal_summary"
+  ],
+  "type": "object"
+}

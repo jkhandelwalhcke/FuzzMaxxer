@@ -1,0 +1,4 @@
+da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  src/triage/vendor/cvss/LICENSE
+2199f52f6fd29611e8d019f1635ea1fb17d2055eabfab493cedb450588c421a9  src/triage/vendor/cvss/cvss4.py
+faac93d3a538a8eaac4cca1bfb2d1034ea583b47439cf4ae7f786dd42f1d626b  src/triage/vendor/cvss/constants4.py
+fc1b2edbc7201d17e1d2117d8bbaa78b0b36c47390dffb8360fd842a4d0f76b1  src/triage/vendor/cvss/exceptions.py

@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "environment": {
+      "additionalProperties": false,
+      "properties": {
+        "aslr": {
+          "anyOf": [
+            {
+              "enum": [
+                "enabled",
+                "disabled"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cpu": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emulator": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "harness_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+          "type": "string"
+        },
+        "harness_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initial_state_sha256": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limits": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_events": {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "instruction_limit": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "memory_bytes": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timeout_ms": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "timeout_ms",
+            "memory_bytes",
+            "instruction_limit",
+            "diagnostic_events"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "environment_id",
+        "harness_id",
+        "harness_sha256",
+        "emulator",
+        "cpu",
+        "initial_state_sha256",
+        "aslr",
+        "limits"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "binary_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "campaign_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "clean_state_required": {
+      "const": true
+    },
+    "diagnostic_level": {
+      "enum": [
+        "basic",
+        "causal_summary"
+      ],
+      "type": "string"
+    },
+    "environment": {
+      "$ref": "#/$defs/environment"
+    },
+    "event_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    },
+    "firmware_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "input_sha256": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "input_size": {
+      "maximum": 16777216,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "origin": {
+      "enum": [
+        "recorded",
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "preliminary",
+        "reduction",
+        "final",
+        "diagnostic"
+      ],
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "target_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "event_id",
+    "campaign_id",
+    "input_sha256",
+    "input_size",
+    "target_id",
+    "firmware_sha256",
+    "binary_sha256",
+    "origin",
+    "environment",
+    "clean_state_required",
+    "diagnostic_level",
+    "attempt",
+    "phase"
+  ],
+  "type": "object"
+}
