@@ -13,7 +13,11 @@ FuzzMaxxer takes a closed-source firmware image or an extracted root filesystem 
 
 ## Demo
 
-https://github.com/user-attachments/assets/4ad9a34d-0ac1-4d93-8640-d598ee892f70
+
+
+https://github.com/user-attachments/assets/3aa97131-37d9-4726-8bb5-960f15fe6fdb
+
+
 
 ## Features
 
